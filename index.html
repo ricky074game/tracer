@@ -2,12 +2,80 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tracer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <input type="file" id="file" accept="image/*">
   <canvas id="view"></canvas>
+  <div id="handles" hidden>
+    <div class="handle" data-i="0"></div>
+    <div class="handle" data-i="1"></div>
+    <div class="handle" data-i="2"></div>
+    <div class="handle" data-i="3"></div>
+  </div>
+
+  <div id="panel">
+    <h1>tracer</h1>
+
+    <label>Image <input type="file" id="file" accept="image/*"></label>
+
+    <fieldset>
+      <legend>Colors</legend>
+      <label>Number of colors <input type="number" id="ncolors" min="2" max="32" value="8"></label>
+      <label>My paints (hex, one per line, optional)
+        <textarea id="paints" rows="4" placeholder="#1b1b1b&#10;#f2e8d5&#10;#c0392b"></textarea>
+      </label>
+      <label>Remove specks smaller than <input type="number" id="minarea" min="0" value="40"> px</label>
+      <label>Working size (long side) <input type="number" id="worksize" min="200" max="8000" step="100" value="1600"> px</label>
+      <button id="process">Split into layers</button>
+      <div id="status"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Layers</legend>
+      <label>Order
+        <select id="order">
+          <option value="light">Light to dark</option>
+          <option value="dark">Dark to light</option>
+          <option value="big">Biggest first</option>
+        </select>
+      </label>
+      <ol id="layers"></ol>
+    </fieldset>
+
+    <fieldset>
+      <legend>Show</legend>
+      <select id="mode">
+        <option value="fill">Current layer (filled)</option>
+        <option value="outline">Current layer (outline)</option>
+        <option value="all">All outlines</option>
+        <option value="preview">Color preview</option>
+        <option value="original">Original image</option>
+      </select>
+      <label><input type="checkbox" id="dimdone" checked> Show finished layers dimmed</label>
+      <label><input type="checkbox" id="thick"> Thick lines</label>
+      <div class="row">
+        <button id="prev">&larr; Prev</button>
+        <button id="next">Next &rarr;</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Projector</legend>
+      <div class="row">
+        <button id="calibrate">Calibrate corners</button>
+        <button id="resetcorners">Reset</button>
+      </div>
+      <button id="fullscreen">Full screen</button>
+    </fieldset>
+
+    <p class="keys">Keys: &larr;/&rarr; layers &middot; 1&ndash;5 view &middot; C calibrate &middot; F full screen &middot; H hide panel</p>
+  </div>
+
+  <script src="color.js"></script>
+  <script src="regions.js"></script>
+  <script src="keystone.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -21,6 +21,11 @@ Papers: white, cream, kraft, gray, newsprint, black.
 
 `big_4k_landscape_crayon_cream.jpg` is 3840 × 2160 for speed testing.
 
+## public-domain/
+
+Real historical artwork (public domain) for testing on non-generated images.
+See `public-domain/CREDITS.md` for where each one came from.
+
 ## floor/
 
 The same drawings "photographed" on a floor (wood, carpet, tile, concrete)
